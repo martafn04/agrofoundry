@@ -1,5 +1,9 @@
 literature/
 weather_data/
 .netrc
-__pycache__/
+*.py[cod]
 encoders/checkpoints/
+
+# compiled files
+__pycache__/
+*py[cod]
