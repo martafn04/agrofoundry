@@ -1,9 +1,12 @@
 literature/
 weather_data/
-.netrc
-*.py[cod]
 encoders/checkpoints/
+
+# API keys
+.netrc
 
 # compiled files
 __pycache__/
 *py[cod]
+
+*.DS_Store
