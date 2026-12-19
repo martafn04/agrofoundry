@@ -25,7 +25,7 @@ def open_database(which: str, ymin: int, ymax: int, points):
     except: raise ValueError("Coordinates are not as expected.")
     data = data.assign_coords(field_id=("points", points.field_id))
     data = data.swap_dims({"points": "field_id"}).drop_vars("points")
-    
+
     return data
 
 def calc_vpd(daily: xr.Dataset):
@@ -50,22 +50,26 @@ def export_month(data: xr.Dataset, path: str, y: int, m: int):
         return False
 
 miny = 2002
-maxy = 2003
-fields = pd.read_parquet("fields_with_soil_tabular.parquet")
+maxy = 2016
+fields = pd.read_parquet("smoketest/fields_with_soil_tabular.parquet")
+mapped = pd.read_parquet("smoketest/field2tif_map.parquet")
+fields = fields[fields.field_id.isin(mapped.field_id)]
+print(fields)
 fields = fields[["field_id", "centroid_lat", "centroid_lon"]]
 fields["centroid_lon"] = fields["centroid_lon"] % 360
-path = "weather"
+path = "smoketest/weather_data"
 
 era5_daily = open_database(
     which="daily",
     ymin=miny, ymax=maxy,
-    points=fields
+    points=fields,
 )
 era5_hourly = open_database(
     which="hourly",
     ymin=miny, ymax=maxy,
     points=fields
 )
+
 print(f"Connected to databases, writing in {path}.")
 
 for y in range(miny, maxy + 1):
